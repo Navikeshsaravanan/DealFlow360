@@ -132,10 +132,10 @@ export default function PortalQuotations({ onOpenQuotation }) {
       {error && (
         <div style={{
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
-          color: 'var(--color-danger-500)',
+          color: 'var(--status-danger-text)',
           fontSize: '0.8125rem',
           marginBottom: '1.25rem',
         }}>

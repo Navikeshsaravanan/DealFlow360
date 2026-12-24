@@ -8,7 +8,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import NewQuotationModal from './NewQuotationModal';
 import quotationService from '../../services/quotation.service';
 import useQuotationSocket from '../../hooks/useQuotationSocket';
-import { STATUS_META } from '../../utils/quotation';
+import { STATUS_META, formatMoney } from '../../utils/quotation';
 
 // One column per status, so a quotation can never fall off the board.
 const COLUMNS = Object.entries(STATUS_META).map(([key, meta]) => ({ key, ...meta }));
@@ -163,7 +163,7 @@ export default function QuotationsList() {
                     style={{ borderLeft: `3px solid ${col.color}` }}
                   >
                     <div className="df-kanban-card-customer">{q.customerName}</div>
-                    <div className="df-kanban-card-amount">${q.amount.toLocaleString()}</div>
+                    <div className="df-kanban-card-amount">{formatMoney(q.amount)}</div>
                     <div className="df-kanban-card-meta">
                       <span>{new Date(q.updatedAt).toLocaleDateString()}</span>
                     </div>
@@ -199,7 +199,7 @@ export default function QuotationsList() {
                           </span>
                         ) : q.status}
                       </td>
-                      <td>${q.amount.toLocaleString()}</td>
+                      <td>{formatMoney(q.amount)}</td>
                       <td className="df-text-muted">{new Date(q.updatedAt).toLocaleDateString()}</td>
                     </tr>
                   ))}

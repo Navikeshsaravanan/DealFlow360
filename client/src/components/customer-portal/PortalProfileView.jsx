@@ -3,6 +3,7 @@ import { User, Mail, Award, TrendingUp, TrendingDown } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import portalService from '../../services/portal.service';
 import PortalSectionHeader from './PortalSectionHeader';
+import { formatDate } from '../../utils/quotation';
 
 /**
  * PortalProfile
@@ -71,13 +72,13 @@ export default function PortalProfile() {
             width: '54px',
             height: '54px',
             borderRadius: '14px',
-            background: 'linear-gradient(135deg, var(--color-primary-700), var(--color-primary-600))',
+            background: 'var(--ink-bg)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '1.125rem',
             fontWeight: '700',
-            color: 'var(--text-inverse)',
+            color: 'var(--ink-fg)',
             flexShrink: 0,
             letterSpacing: '0.03em',
           }}>
@@ -129,14 +130,14 @@ export default function PortalProfile() {
           borderRadius: '10px',
         }}>
           {profile.lastScoreChange.delta >= 0
-            ? <TrendingUp size={16} color="var(--color-success-500)" style={{ flexShrink: 0, marginTop: '2px' }} />
-            : <TrendingDown size={16} color="var(--color-danger-500)" style={{ flexShrink: 0, marginTop: '2px' }} />}
+            ? <TrendingUp size={16} color="var(--status-success-text)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            : <TrendingDown size={16} color="var(--status-danger-text)" style={{ flexShrink: 0, marginTop: '2px' }} />}
           <div>
             <p style={{ fontSize: '0.825rem', fontWeight: '600', color: 'var(--portal-text-1b)' }}>
               {profile.lastScoreChange.delta >= 0 ? '+' : ''}{profile.lastScoreChange.delta} points — {profile.lastScoreChange.reason}
             </p>
             <p style={{ fontSize: '0.75rem', color: 'var(--portal-text-4)', marginTop: '0.2rem' }}>
-              {new Date(profile.lastScoreChange.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              {formatDate(profile.lastScoreChange.createdAt)}
             </p>
           </div>
         </div>
@@ -148,11 +149,11 @@ export default function PortalProfile() {
           alignItems: 'flex-start',
           gap: '0.625rem',
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
         }}>
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-danger-500)', lineHeight: '1.5' }}>{error}</p>
+          <p style={{ fontSize: '0.8rem', color: 'var(--status-danger-text)', lineHeight: '1.5' }}>{error}</p>
         </div>
       )}
     </div>

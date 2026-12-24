@@ -133,8 +133,8 @@ export default function DealHealth() {
                 <span>{label}</span>
                 <span
                   style={{
-                    backgroundColor: isActive ? 'var(--color-primary-600)' : 'var(--border-medium)',
-                    color: '#fff',
+                    backgroundColor: isActive ? 'var(--ink-bg)' : 'var(--bg-surface-alt)',
+                    color: isActive ? 'var(--ink-fg)' : 'var(--text-secondary)',
                     borderRadius: 999,
                     padding: '1px 7px',
                     fontSize: 11,

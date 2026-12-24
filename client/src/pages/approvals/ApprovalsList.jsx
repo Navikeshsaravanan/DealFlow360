@@ -9,6 +9,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import approvalService from '../../services/approval.service';
 import configService from '../../services/config.service';
 import { resolveRiskLabel } from '../../utils/risk';
+import { formatMoney } from '../../utils/quotation';
 import useQuotationSocket from '../../hooks/useQuotationSocket';
 
 const RISK_VARIANT = { LOW: 'success', MEDIUM: 'warning', HIGH: 'danger' };
@@ -96,7 +97,7 @@ export default function ApprovalsList() {
                       <td style={{ fontFamily: 'monospace', fontSize: 12.5 }}>{r.quotationId.slice(0, 8)}</td>
                       <td style={{ fontWeight: 600 }}>{r.customer.name}</td>
                       <td className="df-text-muted">{r.rep?.name ?? '—'}</td>
-                      <td>${r.amount.toLocaleString(undefined, { maximumFractionDigits: 0 })}</td>
+                      <td>{formatMoney(r.amount)}</td>
                       <td><Badge variant={RISK_VARIANT[r.risk] || 'neutral'} dot>{r.risk}</Badge></td>
                       <td>{r.approverRole === 'FINANCE' ? 'Finance' : 'Sales Manager'}</td>
                     </tr>

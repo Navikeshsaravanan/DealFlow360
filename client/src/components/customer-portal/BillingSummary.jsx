@@ -29,13 +29,13 @@ export default function BillingSummary({ data }) {
           alignItems: 'flex-start',
           gap: '0.75rem',
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(245,158,11,0.08)',
-          border: '1px solid rgba(245,158,11,0.18)',
+          backgroundColor: 'var(--status-warning-bg)',
+          border: '1px solid var(--status-warning-border)',
           borderRadius: '9px',
         }}>
-          <AlertCircle size={16} color="var(--color-warning-500)" style={{ flexShrink: 0, marginTop: '1px' }} />
+          <AlertCircle size={16} color="var(--status-warning-text)" style={{ flexShrink: 0, marginTop: '1px' }} />
           <div>
-            <p style={{ fontSize: '0.8125rem', fontWeight: '600', color: 'var(--color-warning-500)', marginBottom: '0.2rem' }}>
+            <p style={{ fontSize: '0.8125rem', fontWeight: '600', color: 'var(--status-warning-text)', marginBottom: '0.2rem' }}>
               Billing portal coming soon
             </p>
             <p style={{ fontSize: '0.75rem', color: 'var(--portal-text-2)' }}>
@@ -119,7 +119,7 @@ export default function BillingSummary({ data }) {
           <span style={{
             fontSize: '0.875rem',
             fontWeight: '700',
-            color: invoice.paidAt ? 'var(--color-success-500)' : 'var(--color-warning-500)',
+            color: invoice.paidAt ? 'var(--status-success-text)' : 'var(--status-warning-text)',
           }}>
             ${Number(invoice.amount).toFixed(2)}
           </span>

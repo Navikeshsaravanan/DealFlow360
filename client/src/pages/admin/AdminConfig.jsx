@@ -23,6 +23,7 @@ import configService from '../../services/config.service';
 import stockService from '../../services/stock.service';
 import warehouseService from '../../services/warehouse.service';
 import WarehouseModal from './WarehouseModal';
+import { formatMoney } from '../../utils/quotation';
 
 export default function AdminConfig() {
   const [activeTab, setActiveTab] = useState('addStock'); // 'addStock' | 'warehouses' | 'products' | 'governance'
@@ -226,7 +227,7 @@ export default function AdminConfig() {
                       >
                         {config?.products?.filter((p) => p.isPhysical).map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.name} ({p.category}) — Base Price: ${Number(p.basePrice).toLocaleString()}
+                            {p.name} ({p.category}) — Base Price: {formatMoney(p.basePrice)}
                           </option>
                         ))}
                       </select>
@@ -336,7 +337,7 @@ export default function AdminConfig() {
                                 <tr key={sl.id}>
                                   <td style={{ fontWeight: 600 }}>{sl.product?.name}</td>
                                   <td className="df-text-muted">{sl.product?.category}</td>
-                                  <td>${Number(sl.product?.basePrice || 0).toLocaleString()}</td>
+                                  <td>{formatMoney(sl.product?.basePrice)}</td>
                                   <td>
                                     <strong style={{ color: isLow ? 'var(--color-danger-600)' : 'var(--text-primary)' }}>
                                       {sl.quantityAvailable}
@@ -390,7 +391,7 @@ export default function AdminConfig() {
                           </td>
                           <td className="df-text-muted">{p.isPhysical ? 'Physical' : 'Service'}</td>
                           <td style={{ fontWeight: 700 }}>
-                            ${Number(p.basePrice).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                            {formatMoney(p.basePrice)}
                           </td>
                           <td className="df-text-muted">
                             {p.variants?.length > 0 ? (

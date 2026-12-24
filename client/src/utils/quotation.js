@@ -32,7 +32,7 @@ const CYCLE_UNIT = { WEEKLY: 'week', MONTHLY: 'month', QUARTERLY: 'quarter', YEA
 
 export const cycleUnit = (cycle) => CYCLE_UNIT[cycle] ?? 'month';
 
-/** "Billed $88.50 every month" for a recurring line; null for a one-time line. */
+/** "Billed ₹88.50 every month" for a recurring line; null for a one-time line. */
 export function describeBilling({ lineType, billingCycle, customTenureMonths }, monthlyTotal) {
   if (lineType !== 'RECURRING') return null;
   if (customTenureMonths) {

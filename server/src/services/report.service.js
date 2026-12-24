@@ -132,7 +132,7 @@ export async function streamPdfReport(companyId, role, userId, filters, res) {
     status:  { x: 135, w: 80,  label: "Status" },
     customer:{ x: 220, w: 100, label: "Customer" },
     rep:     { x: 325, w: 90,  label: "Rep" },
-    total:   { x: 420, w: 70,  label: "Total ($)" },
+    total:   { x: 420, w: 70,  label: "Total (INR)" },
     date:    { x: 495, w: 65,  label: "Created" },
   };
 
@@ -208,7 +208,7 @@ export async function streamXlsxReport(companyId, role, userId, filters, res) {
     { header: "Customer",     key: "customerName",  width: 24 },
     { header: "Tier",         key: "customerTier",  width: 10 },
     { header: "Rep",          key: "repName",       width: 20 },
-    { header: "Order Total",  key: "orderTotal",    width: 14 },
+    { header: "Order Total (INR)",  key: "orderTotal",    width: 18 },
     { header: "Lines",        key: "lineCount",     width: 8  },
     { header: "Created At",   key: "createdAt",     width: 22 },
   ];
@@ -241,9 +241,9 @@ export async function streamXlsxReport(companyId, role, userId, filters, res) {
     { header: "Category",         key: "category",        width: 16 },
     { header: "Type",             key: "lineType",        width: 12 },
     { header: "Qty",              key: "quantity",        width: 8  },
-    { header: "Unit Price",       key: "unitPrice",       width: 12 },
+    { header: "Unit Price (INR)", key: "unitPrice",       width: 16 },
     { header: "Discount %",       key: "discountPercent", width: 12 },
-    { header: "Line Total",       key: "lineTotal",       width: 14 },
+    { header: "Line Total (INR)", key: "lineTotal",       width: 16 },
   ];
 
   lines.getRow(1).eachCell((cell) => {

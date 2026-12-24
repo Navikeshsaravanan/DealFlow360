@@ -1,78 +1,45 @@
 /* ==========================================================================
    DealFlow360 — Customer Portal theme layer
-   The portal previously hardcoded a single dark palette directly in every
-   component's inline styles, so it never responded to the app-wide
-   light/dark toggle (ThemeContext sets [data-theme] on <html>, but nothing
-   in this folder read it). These tokens fix that: every portal component
-   now reads var(--portal-*) instead of a literal hex/rgba value, and the
-   values below flip based on [data-theme='dark'] exactly like the rest of
-   the app (see index.css / app.css for the same pattern on the internal
-   Dashboard/Quotations/Approvals views).
-
-   Dark-mode values here are the ORIGINAL hardcoded colors the portal
-   already used, so dark mode looks the same as before. Light mode is new.
+   Portal components read var(--portal-*). Each one points at a token from
+   index.css, which already switches with [data-theme], so the portal always
+   matches the staff app in light and dark mode.
    ========================================================================== */
 
 .df-portal {
   /* Surfaces */
-  --portal-bg: #f8fafc;
-  --portal-surface: #ffffff;
-  --portal-surface-alt: #f1f5f9;
-  --portal-hover: rgba(15, 23, 42, 0.04);
-  --portal-chip-bg: rgba(15, 23, 42, 0.045);
-  --portal-backdrop: rgba(15, 23, 42, 0.45);
-  --portal-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.16);
+  --portal-bg: var(--bg-app);
+  --portal-surface: var(--bg-surface);
+  --portal-surface-alt: var(--bg-surface-alt);
+  --portal-hover: var(--bg-hover);
+  --portal-chip-bg: var(--bg-surface-alt);
+  --portal-backdrop: rgba(0, 0, 0, 0.58);
+  --portal-shadow: var(--shadow-xl);
 
   /* Borders */
-  --portal-border: #e2e8f0;
-  --portal-border-strong: #cbd5e1;
+  --portal-border: var(--border-subtle);
+  --portal-border-strong: var(--border-medium);
 
-  /* Text hierarchy (1 = highest emphasis … 5 = lowest) */
-  --portal-text-1: #0f172a;
-  --portal-text-1b: #1e293b;
-  --portal-text-2: #475569;
-  --portal-text-3: #64748b;
-  --portal-text-4: #94a3b8;
-  --portal-text-5: #cbd5e1;
+  /* Text (1 = highest emphasis) */
+  --portal-text-1: var(--text-primary);
+  --portal-text-1b: var(--text-primary);
+  --portal-text-2: var(--text-secondary);
+  --portal-text-3: var(--text-secondary);
+  --portal-text-4: var(--text-muted);
+  --portal-text-5: var(--text-muted);
 
-  /* Accent (blue) */
-  --portal-accent: #2563eb;
-  --portal-accent-strong: #1d4ed8;
-  --portal-accent-soft-bg: rgba(37, 99, 235, 0.08);
-  --portal-accent-soft-bg-strong: rgba(37, 99, 235, 0.12);
-  --portal-accent-soft-bg-hover: rgba(37, 99, 235, 0.16);
-  --portal-accent-soft-border: rgba(37, 99, 235, 0.28);
+  /* Accent */
+  --portal-accent: var(--text-primary);
+  --portal-accent-strong: var(--text-primary);
+  --portal-accent-soft-bg: var(--bg-surface-alt);
+  --portal-accent-soft-bg-strong: var(--bg-surface-alt);
+  --portal-accent-soft-bg-hover: var(--color-primary-100);
+  --portal-accent-soft-border: var(--border-medium);
 }
 
-[data-theme='dark'] .df-portal {
-  /* Surfaces */
-  --portal-bg: #070a13;
-  --portal-surface: #0d1324;
-  --portal-surface-alt: #080f1f;
-  --portal-hover: rgba(255, 255, 255, 0.05);
-  --portal-chip-bg: rgba(255, 255, 255, 0.04);
-  --portal-backdrop: rgba(0, 0, 0, 0.55);
-  --portal-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.6);
-
-  /* Borders */
-  --portal-border: rgba(255, 255, 255, 0.07);
-  --portal-border-strong: rgba(255, 255, 255, 0.12);
-
-  /* Text hierarchy */
-  --portal-text-1: #f1f5f9;
-  --portal-text-1b: #cbd5e1;
-  --portal-text-2: #94a3b8;
-  --portal-text-3: #64748b;
-  --portal-text-4: #475569;
-  --portal-text-5: #334155;
-
-  /* Accent (blue) */
-  --portal-accent: #3b82f6;
-  --portal-accent-strong: #60a5fa;
-  --portal-accent-soft-bg: rgba(59, 130, 246, 0.1);
-  --portal-accent-soft-bg-strong: rgba(59, 130, 246, 0.14);
-  --portal-accent-soft-bg-hover: rgba(59, 130, 246, 0.18);
-  --portal-accent-soft-border: rgba(59, 130, 246, 0.3);
+/* The portal slides its one sidebar in and out itself, so keep it displayed
+   on small screens where app.css hides the staff sidebar. */
+.df-portal .df-sidebar {
+  display: flex;
 }
 
 /* Scrollbar inside the portal's scrollable main pane, themed to match */
