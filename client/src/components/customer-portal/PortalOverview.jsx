@@ -3,6 +3,7 @@ import { FileText, ShoppingBag, Clock, CheckCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import portalService from '../../services/portal.service';
 import useQuotationSocket from '../../hooks/useQuotationSocket';
+import { formatMoney } from '../../utils/quotation';
 import PortalStatCard from './PortalStatCard';
 import PortalSectionHeader from './PortalSectionHeader';
 import PortalEmptyState from './PortalEmptyState';
@@ -78,7 +79,7 @@ export default function PortalOverview({ onNavigate, onOpenQuotation }) {
       label: `Quotation #${q.id?.slice(-8)?.toUpperCase()} — ${statusLabel(q.status)}`,
       timestamp: q.lastActivityAt || q.updatedAt,
       meta: typeof q.orderTotal === 'number'
-        ? `$${q.orderTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        ? formatMoney(q.orderTotal)
         : undefined,
     }));
 
@@ -147,10 +148,10 @@ export default function PortalOverview({ onNavigate, onOpenQuotation }) {
       {error && (
         <div style={{
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
-          color: 'var(--color-danger-500)',
+          color: 'var(--status-danger-text)',
           fontSize: '0.8125rem',
         }}>
           {error}

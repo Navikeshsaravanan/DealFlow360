@@ -5,6 +5,7 @@ import Select from '../../components/ui/Select';
 import Button from '../../components/ui/Button';
 import productService from '../../services/product.service';
 import quotationService from '../../services/quotation.service';
+import { formatMoney } from '../../utils/quotation';
 
 export default function AddLineModal({ open, onClose, quotationId, customerTier, discountLimits, onAdded }) {
   const [products, setProducts] = useState([]);
@@ -93,14 +94,14 @@ export default function AddLineModal({ open, onClose, quotationId, customerTier,
         placeholder="Select a product…"
       >
         {products.map((p) => (
-          <option key={p.id} value={p.id}>{p.name} · {p.category} · ${Number(p.basePrice).toLocaleString()}</option>
+          <option key={p.id} value={p.id}>{p.name} · {p.category} · {formatMoney(p.basePrice)}</option>
         ))}
       </Select>
 
       {product?.variants?.length > 0 && (
         <Select label="Variant" value={variantId} onChange={(e) => setVariantId(e.target.value)} placeholder="No variant">
           {product.variants.map((v) => (
-            <option key={v.id} value={v.id}>{v.attributeName}: {v.attributeValue} (+${Number(v.extraPrice)})</option>
+            <option key={v.id} value={v.id}>{v.attributeName}: {v.attributeValue} (+{formatMoney(v.extraPrice)})</option>
           ))}
         </Select>
       )}

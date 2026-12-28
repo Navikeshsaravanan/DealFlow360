@@ -17,28 +17,28 @@ export default function PortalStatCard({
   loading = false,
 }) {
   const accentColor = {
-    default: 'var(--color-primary-500)',
-    success: 'var(--color-success-500)',
-    warning: 'var(--color-warning-500)',
-    danger: 'var(--color-danger-500)',
+    default: 'var(--status-info-text)',
+    success: 'var(--status-success-text)',
+    warning: 'var(--status-warning-text)',
+    danger: 'var(--status-danger-text)',
   }[status];
 
   const bgColor = {
-    default: 'rgba(59,130,246,0.10)',
-    success: 'rgba(16,185,129,0.10)',
-    warning: 'rgba(245,158,11,0.10)',
-    danger: 'rgba(239,68,68,0.10)',
+    default: 'var(--status-info-bg)',
+    success: 'var(--status-success-bg)',
+    warning: 'var(--status-warning-bg)',
+    danger: 'var(--status-danger-bg)',
   }[status];
 
   const borderColor = {
-    default: 'rgba(59,130,246,0.18)',
-    success: 'rgba(16,185,129,0.18)',
-    warning: 'rgba(245,158,11,0.18)',
-    danger: 'rgba(239,68,68,0.18)',
+    default: 'var(--status-info-border)',
+    success: 'var(--status-success-border)',
+    warning: 'var(--status-warning-border)',
+    danger: 'var(--status-danger-border)',
   }[status];
 
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus;
-  const trendColor = trend === 'up' ? 'var(--color-success-500)' : trend === 'down' ? 'var(--color-danger-500)' : 'var(--portal-text-3)';
+  const trendColor = trend === 'up' ? 'var(--status-success-text)' : trend === 'down' ? 'var(--status-danger-text)' : 'var(--portal-text-3)';
 
   return (
     <div style={{

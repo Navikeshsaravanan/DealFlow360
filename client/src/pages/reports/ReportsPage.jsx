@@ -18,7 +18,7 @@ import Skeleton from '../../components/ui/Skeleton';
 import EmptyState from '../../components/ui/EmptyState';
 import Button from '../../components/ui/Button';
 import reportService from '../../services/report.service';
-import { statusLabel, statusVariant } from '../../utils/quotation';
+import { formatMoney, statusLabel, statusVariant } from '../../utils/quotation';
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All Statuses' },
@@ -211,7 +211,7 @@ export default function ReportsPage() {
           <div style={{ padding: '12px 18px', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
             <span className="df-text-muted df-text-sm">Filtered Order Value: </span>
             <strong style={{ fontSize: 16, color: 'var(--color-primary-600)' }}>
-              ${totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {formatMoney(totalValue)}
             </strong>
           </div>
         </div>
@@ -277,7 +277,7 @@ export default function ReportsPage() {
                           <td>{q.repName}</td>
                           <td>{q.lineCount}</td>
                           <td style={{ fontWeight: 700 }}>
-                            ${q.orderTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                            {formatMoney(q.orderTotal)}
                           </td>
                           <td className="df-text-muted">
                             {new Date(q.createdAt).toLocaleDateString()}
@@ -309,9 +309,9 @@ export default function ReportsPage() {
                                       <td style={{ padding: '6px 8px' }}>{line.category}</td>
                                       <td style={{ padding: '6px 8px' }}>{line.lineType}</td>
                                       <td style={{ padding: '6px 8px' }}>{line.quantity}</td>
-                                      <td style={{ padding: '6px 8px' }}>${line.unitPrice.toLocaleString()}</td>
+                                      <td style={{ padding: '6px 8px' }}>{formatMoney(line.unitPrice)}</td>
                                       <td style={{ padding: '6px 8px' }}>{line.discountPercent}%</td>
-                                      <td style={{ padding: '6px 8px', fontWeight: 700 }}>${line.lineTotal.toLocaleString()}</td>
+                                      <td style={{ padding: '6px 8px', fontWeight: 700 }}>{formatMoney(line.lineTotal)}</td>
                                     </tr>
                                   ))}
                                 </tbody>

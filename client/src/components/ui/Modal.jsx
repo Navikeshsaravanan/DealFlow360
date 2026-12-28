@@ -12,6 +12,10 @@ import { X } from 'lucide-react';
 export default function Modal({ open, onClose, title, preventClose = false, children }) {
   const titleId = useId();
   const dialogRef = useRef(null);
+  // Callers pass a new onClose on every render; reading it from a ref keeps the
+  // effect below from re-running and pulling focus out of the field in use.
+  const latest = useRef({ onClose, preventClose });
+  latest.current = { onClose, preventClose };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -24,8 +28,8 @@ export default function Modal({ open, onClose, title, preventClose = false, chil
     dialogRef.current?.focus();
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && !preventClose) {
-        onClose?.();
+      if (e.key === 'Escape' && !latest.current.preventClose) {
+        latest.current.onClose?.();
         return;
       }
       if (e.key === 'Tab' && dialogRef.current) {
@@ -53,7 +57,7 @@ export default function Modal({ open, onClose, title, preventClose = false, chil
         previouslyFocused.focus();
       }
     };
-  }, [open, onClose, preventClose]);
+  }, [open]);
 
   if (!open) return null;
 

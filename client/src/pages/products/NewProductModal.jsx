@@ -91,7 +91,7 @@ export default function NewProductModal({ open, onClose, onCreated, existingProd
         <Input label="Category" required value={form.category} onChange={set('category')} placeholder="e.g. Hardware" />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <Input label="Base Price" required type="number" min="0" step="0.01" value={form.basePrice} onChange={set('basePrice')} placeholder="1200.00" />
+          <Input label="Base Price (₹)" required type="number" min="0" step="0.01" value={form.basePrice} onChange={set('basePrice')} placeholder="1200.00" />
           <Input label="Unit" required value={form.unit} onChange={set('unit')} placeholder="Each" />
         </div>
 

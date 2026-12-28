@@ -8,6 +8,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import NewProductModal from './NewProductModal';
 import EditProductModal from './EditProductModal';
 import productService from '../../services/product.service';
+import { formatMoney } from '../../utils/quotation';
 
 // Mockup screen 16 ("Product Dashboard") basics: catalog table + "+ New
 // Product". Screen 17 (variants/price-list detail per product) and the
@@ -99,7 +100,7 @@ export default function ProductsList() {
                       <td style={{ fontWeight: 600 }}>{p.name}</td>
                       <td>{p.category}</td>
                       <td className="df-text-muted">{p.variants?.length ?? 0}</td>
-                      <td>${Number(p.basePrice).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                      <td>{formatMoney(p.basePrice)}</td>
                       <td className="df-text-muted">{p.unit}</td>
                       <td className="df-text-muted">{Number(p.taxRate)}%</td>
                       <td className="df-text-muted">{Number(p.marginPercent)}%</td>

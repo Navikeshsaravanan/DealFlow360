@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calendar, Package } from 'lucide-react';
 import QuotationStatusBadge from './QuotationStatusBadge';
+import { formatDate, formatMoney } from '../../utils/quotation';
 
 /**
  * QuotationPreviewCard
@@ -24,17 +25,8 @@ export default function QuotationPreviewCard({ quotation, onClick }) {
   } = quotation;
 
   const formattedTotal = typeof orderTotal === 'number'
-    ? `$${orderTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    ? formatMoney(orderTotal)
     : '—';
-
-  const formatDate = (iso) => {
-    if (!iso) return null;
-    try {
-      return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    } catch {
-      return null;
-    }
-  };
 
   const shortId = id?.slice(-8)?.toUpperCase() ?? '—';
 
@@ -111,7 +103,7 @@ export default function QuotationPreviewCard({ quotation, onClick }) {
           {expiresAt && (
             <div style={{
               fontSize: '0.7375rem',
-              color: 'var(--color-warning-500)',
+              color: 'var(--status-warning-text)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.3rem',
@@ -135,7 +127,7 @@ export default function QuotationPreviewCard({ quotation, onClick }) {
           {confirmationDeadline && (
             <div style={{
               fontSize: '0.7375rem',
-              color: 'var(--color-danger-500)',
+              color: 'var(--status-danger-text)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.3rem',

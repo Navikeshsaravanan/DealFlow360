@@ -80,10 +80,10 @@ export default function PortalQuotationDetail({ quotationId, onBack }) {
         <BackButton onBack={onBack} />
         <div style={{
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
-          color: 'var(--color-danger-500)',
+          color: 'var(--status-danger-text)',
           fontSize: '0.8125rem',
         }}>
           {error || 'Quotation not found.'}
@@ -137,10 +137,10 @@ export default function PortalQuotationDetail({ quotationId, onBack }) {
       {actionError && (
         <div style={{
           padding: '0.75rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
-          color: 'var(--color-danger-500)',
+          color: 'var(--status-danger-text)',
           fontSize: '0.8125rem',
         }}>
           {actionError}
@@ -211,12 +211,12 @@ export default function PortalQuotationDetail({ quotationId, onBack }) {
       {(expiresAt || confirmationDeadline || promisedDeliveryDate) && (
         <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
           {expiresAt && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--color-warning-500)' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--status-warning-text)' }}>
               <Calendar size={13} /> {expired ? 'Expired' : 'Expires'} {formatDate(expiresAt)}
             </span>
           )}
           {confirmationDeadline && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--color-danger-500)' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--status-danger-text)' }}>
               <Calendar size={13} /> Confirm by {formatDate(confirmationDeadline)}
             </span>
           )}

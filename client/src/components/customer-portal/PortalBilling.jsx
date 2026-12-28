@@ -66,10 +66,10 @@ export default function PortalBilling() {
       {error && (
         <div style={{
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
-          color: 'var(--color-danger-500)',
+          color: 'var(--status-danger-text)',
           fontSize: '0.8125rem',
         }}>
           {error}
@@ -106,7 +106,7 @@ export default function PortalBilling() {
           {/* SECTION 1: RECURRING SUBSCRIPTIONS */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Zap size={18} color="var(--color-primary-500)" />
+              <Zap size={18} color="var(--status-info-text)" />
               <h3 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-primary)' }}>
                 Subscriptions ({recurringSubscriptions.length})
               </h3>
@@ -187,7 +187,7 @@ export default function PortalBilling() {
           {/* SECTION 2: ONE-TIME INVOICES */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Receipt size={18} color="var(--color-primary-500)" />
+              <Receipt size={18} color="var(--status-info-text)" />
               <h3 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-primary)' }}>
                 One-Time Invoices ({oneTimeInvoices.length})
               </h3>

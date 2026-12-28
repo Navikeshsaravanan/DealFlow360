@@ -263,8 +263,9 @@
 }
 
 /* Mobile drawer (shown <= 960px) */
-.df-mobile-menu-btn,
-.df-mobile-close-btn {
+.df-icon-btn.df-mobile-menu-btn,
+.df-icon-btn.df-mobile-close-btn,
+.df-drawer-backdrop {
   display: none;
 }
 
@@ -1159,9 +1160,13 @@ a .df-stat-card:hover {
     display: none;
   }
 
-  .df-mobile-menu-btn,
-  .df-mobile-close-btn {
+  .df-icon-btn.df-mobile-menu-btn,
+  .df-icon-btn.df-mobile-close-btn {
     display: inline-flex;
+  }
+
+  .df-drawer-backdrop {
+    display: block;
   }
 
   .df-sidebar-drawer {
@@ -1173,11 +1178,13 @@ a .df-stat-card:hover {
     width: min(280px, 84vw);
     z-index: 70;
     transform: translateX(-105%);
-    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    visibility: hidden; /* keeps the closed menu out of the Tab order */
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), visibility 220ms;
     box-shadow: var(--shadow-xl);
   }
 
   .df-sidebar-drawer.open {
+    visibility: visible;
     transform: translateX(0);
   }
 

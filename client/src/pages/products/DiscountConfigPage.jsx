@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import TopBar from '../../components/layout/TopBar';
 import Card from '../../components/ui/Card';
@@ -36,8 +36,10 @@ function ruleNotes(rules) {
 // missing writer, wired to one "Save configuration" button per the mockup.
 export default function DiscountConfigPage() {
   const navigate = useNavigate();
+  const fromAdmin = useLocation().state?.from === '/admin';
   const [tiers, setTiers] = useState(null);
   const [categoryLimits, setCategoryLimits] = useState([]);
+  const [productCategories, setProductCategories] = useState([]);
   const [approvalChainRules, setApprovalChainRules] = useState([]);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
@@ -46,8 +48,10 @@ export default function DiscountConfigPage() {
   const load = () => {
     configService.getDiscountLimits()
       .then((data) => {
+        // A tier with no saved ceiling is unlimited, so it starts at 100, not 0.
         const byTier = Object.fromEntries(data.tiers.map((t) => [t.tier, Number(t.maxDiscountPercent)]));
-        setTiers(TIERS.map((tier) => ({ tier, maxDiscountPercent: byTier[tier] ?? 0 })));
+        setTiers(TIERS.map((tier) => ({ tier, maxDiscountPercent: byTier[tier] ?? 100 })));
+        setProductCategories([...new Set(data.products.map((p) => p.category))]);
         setCategoryLimits(data.categoryLimits.map((c) => ({ category: c.category, maxDiscountPercent: Number(c.maxDiscountPercent) })));
         setApprovalChainRules(
           data.approvalChainRules.map((r) => ({
@@ -133,7 +137,7 @@ export default function DiscountConfigPage() {
       <TopBar
         title={
           <span className="df-row-gap-8">
-            <button type="button" className="df-icon-btn" onClick={() => navigate('/products')}>
+            <button type="button" className="df-icon-btn" aria-label="Back" onClick={() => (fromAdmin ? navigate('/admin', { state: { tab: 'governance' } }) : navigate('/products'))}>
               <ArrowLeft size={15} />
             </button>
             Discount Tiers &amp; Approval Chains
@@ -180,11 +184,15 @@ export default function DiscountConfigPage() {
                   <Plus size={13} /> Add Category
                 </button>
               </div>
+              <datalist id="df-product-categories">
+                {productCategories.map((name) => <option key={name} value={name} />)}
+              </datalist>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {categoryLimits.map((c, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <Input
                       placeholder="Category (e.g. Hardware)"
+                      list="df-product-categories"
                       value={c.category}
                       onChange={(e) => updateCategory(idx, 'category', e.target.value)}
                       style={{ maxWidth: 220 }}

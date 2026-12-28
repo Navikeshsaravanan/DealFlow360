@@ -9,12 +9,12 @@ import dashboardService from '../services/dashboard.service';
 import quotationService from '../services/quotation.service';
 import { useAuth } from '../context/AuthContext';
 import { APPROVALS_ROLES } from '../config/roleAccess';
-import { STATUS_META } from '../utils/quotation';
+import { STATUS_META, formatMoney } from '../utils/quotation';
 
-function StatTile({ icon: Icon, gradient, value, label, to }) {
+function StatTile({ icon: Icon, tint, value, label, to }) {
   const content = (
     <Card className="df-stat-card">
-      <div className="df-stat-icon" style={{ background: gradient }}>
+      <div className="df-stat-icon" style={{ background: tint }}>
         <Icon size={19} />
       </div>
       <div>
@@ -87,21 +87,21 @@ export default function Dashboard() {
             <>
               <StatTile
                 icon={ClipboardList}
-                gradient="linear-gradient(135deg, var(--color-warning-500), #fbbf24)"
+                tint="var(--status-warning-bg)"
                 value={dash.stats.pendingApprovals}
                 label="Pending Approvals"
                 to={pendingApprovalsHref}
               />
               <StatTile
                 icon={FileStack}
-                gradient="linear-gradient(135deg, var(--color-primary-600), var(--accent-violet-600))"
+                tint="var(--status-violet-bg)"
                 value={dash.stats.openQuotations}
                 label="Open Quotations"
                 to="/quotations"
               />
               <StatTile
                 icon={AlertTriangle}
-                gradient="linear-gradient(135deg, var(--color-danger-500), #f87171)"
+                tint="var(--status-danger-bg)"
                 value={dash.stats.atRiskDeals}
                 label="At-Risk Deals (idle 7+ days)"
               />
@@ -115,7 +115,7 @@ export default function Dashboard() {
               <div>
                 <div className="df-card-title">Pipeline by Stage</div>
                 <div className="df-card-subtitle">
-                  {quotations ? `${quotations.length} quotations · $${totalPipelineValue.toLocaleString()} total` : 'Loading…'}
+                  {quotations ? `${quotations.length} quotations · ${formatMoney(totalPipelineValue)} total` : 'Loading…'}
                 </div>
               </div>
             </div>

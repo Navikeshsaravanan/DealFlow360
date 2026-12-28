@@ -135,8 +135,8 @@ export default function PortalNegotiationChatPage() {
         {(error || actionError) && (
           <div style={{
             margin: '0.75rem 1.25rem 0', padding: '0.75rem 1rem',
-            backgroundColor: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.22)',
-            borderRadius: '9px', color: 'var(--color-danger-500)', fontSize: '0.8125rem',
+            backgroundColor: 'var(--status-danger-bg)', border: '1px solid var(--status-danger-border)',
+            borderRadius: '9px', color: 'var(--status-danger-text)', fontSize: '0.8125rem',
           }}>
             {error || actionError}
           </div>
@@ -165,16 +165,16 @@ export default function PortalNegotiationChatPage() {
         {!loading && quotation && (
           <div style={{ borderTop: '1px solid var(--portal-border)', padding: '1rem 1.25rem', flexShrink: 0 }}>
             {(status === 'CONFIRMED' || status === 'FULFILLED') && (
-              <EmptyNotice icon={CheckCircle} color="var(--color-success-500)" text={`This order is ${status === 'FULFILLED' ? 'fulfilled' : 'confirmed'}. No further changes can be proposed.`} />
+              <EmptyNotice icon={CheckCircle} color="var(--status-success-text)" text={`This order is ${status === 'FULFILLED' ? 'fulfilled' : 'confirmed'}. No further changes can be proposed.`} />
             )}
             {expired && (
-              <EmptyNotice icon={X} color="var(--color-danger-500)" text="This quotation has expired. Ask your sales rep to renew it." />
+              <EmptyNotice icon={X} color="var(--status-danger-text)" text="This quotation has expired. Ask your sales rep to renew it." />
             )}
             {negotiable && currentProposal?.proposedByType === 'CUSTOMER' && (
-              <EmptyNotice icon={MessageSquare} color="var(--color-warning-500)" text="Your request is with your sales rep. You can reply once they answer." />
+              <EmptyNotice icon={MessageSquare} color="var(--status-warning-text)" text="Your request is with your sales rep. You can reply once they answer." />
             )}
             {status === 'PENDING_APPROVAL' && (
-              <EmptyNotice icon={MessageSquare} color="var(--color-warning-500)" text="This quotation is being approved by the seller. You'll be able to continue once that's done." />
+              <EmptyNotice icon={MessageSquare} color="var(--status-warning-text)" text="This quotation is being approved by the seller. You'll be able to continue once that's done." />
             )}
 
             {negotiable && (
@@ -287,9 +287,9 @@ export default function PortalNegotiationChatPage() {
 }
 
 function ActionButton({ label, icon: Icon, onClick, disabled, primary, danger, type = 'button' }) {
-  const border = danger ? '1px solid rgba(239,68,68,0.3)' : primary ? '1px solid var(--portal-accent-soft-border)' : '1px solid var(--portal-border-strong)';
-  const bg = danger ? 'rgba(239,68,68,0.08)' : primary ? 'var(--portal-accent-soft-bg)' : 'transparent';
-  const color = danger ? 'var(--color-danger-500)' : primary ? 'var(--portal-accent-strong)' : 'var(--portal-text-2)';
+  const border = danger ? '1px solid var(--status-danger-border)' : primary ? '1px solid var(--portal-accent-soft-border)' : '1px solid var(--portal-border-strong)';
+  const bg = danger ? 'var(--status-danger-bg)' : primary ? 'var(--portal-accent-soft-bg)' : 'transparent';
+  const color = danger ? 'var(--status-danger-text)' : primary ? 'var(--portal-accent-strong)' : 'var(--portal-text-2)';
   return (
     <button
       type={type}

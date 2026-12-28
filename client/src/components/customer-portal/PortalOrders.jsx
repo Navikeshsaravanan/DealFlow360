@@ -79,8 +79,8 @@ export default function PortalOrders() {
             width: '40px',
             height: '40px',
             borderRadius: '10px',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
-            color: 'var(--color-success-500)',
+            backgroundColor: 'var(--status-success-bg)',
+            color: 'var(--status-success-text)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -107,8 +107,8 @@ export default function PortalOrders() {
             width: '40px',
             height: '40px',
             borderRadius: '10px',
-            backgroundColor: 'rgba(245, 158, 11, 0.12)',
-            color: 'var(--color-warning-500)',
+            backgroundColor: 'var(--status-warning-bg)',
+            color: 'var(--status-warning-text)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -125,10 +125,10 @@ export default function PortalOrders() {
       {error && (
         <div style={{
           padding: '0.875rem 1rem',
-          backgroundColor: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.22)',
+          backgroundColor: 'var(--status-danger-bg)',
+          border: '1px solid var(--status-danger-border)',
           borderRadius: '9px',
-          color: 'var(--color-danger-500)',
+          color: 'var(--status-danger-text)',
           fontSize: '0.8125rem',
         }}>
           {error}

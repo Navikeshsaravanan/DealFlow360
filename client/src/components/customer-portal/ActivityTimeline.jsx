@@ -10,14 +10,14 @@ import { CheckCircle2, Clock, MessageSquare, RotateCcw, XCircle } from 'lucide-r
  * see the comment there for why there's no dedicated audit-log endpoint yet.)
  */
 const ACTIVITY_ICONS = {
-  CONFIRMED:  { icon: CheckCircle2, color: 'var(--color-success-500)' },
-  ACCEPTED:   { icon: CheckCircle2, color: 'var(--color-primary-500)' },
-  APPROVED:   { icon: CheckCircle2, color: 'var(--color-primary-500)' },
-  FULFILLED:  { icon: CheckCircle2, color: 'var(--color-success-500)' },
-  REJECTED:   { icon: XCircle, color: 'var(--color-danger-500)' },
-  CANCELLED:  { icon: XCircle, color: 'var(--color-danger-500)' },
-  NEGOTIATING:{ icon: RotateCcw,    color: 'var(--accent-violet-500)' },
-  PENDING_APPROVAL: { icon: Clock,  color: 'var(--color-warning-500)' },
+  CONFIRMED:  { icon: CheckCircle2, color: 'var(--status-success-text)' },
+  ACCEPTED:   { icon: CheckCircle2, color: 'var(--status-info-text)' },
+  APPROVED:   { icon: CheckCircle2, color: 'var(--status-info-text)' },
+  FULFILLED:  { icon: CheckCircle2, color: 'var(--status-success-text)' },
+  REJECTED:   { icon: XCircle, color: 'var(--status-danger-text)' },
+  CANCELLED:  { icon: XCircle, color: 'var(--status-danger-text)' },
+  NEGOTIATING:{ icon: RotateCcw,    color: 'var(--status-violet-text)' },
+  PENDING_APPROVAL: { icon: Clock,  color: 'var(--status-warning-text)' },
   MESSAGE:    { icon: MessageSquare,color: 'var(--portal-text-3)' },
   default:    { icon: Clock,        color: 'var(--portal-text-4)'  },
 };
@@ -68,7 +68,7 @@ function ActivityItem({ item, isLast }) {
         )}
         <p style={{ fontSize: '0.7rem', color: 'var(--portal-text-5)', marginTop: '0.3rem' }}>
           {item.timestamp
-            ? new Date(item.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+            ? new Date(item.timestamp).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
             : '—'}
         </p>
       </div>

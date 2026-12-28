@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   Building, 
   PackagePlus, 
@@ -17,15 +18,35 @@ import {
 import TopBar from '../../components/layout/TopBar';
 import Card from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
+import EmptyState from '../../components/ui/EmptyState';
 import Skeleton from '../../components/ui/Skeleton';
 import Button from '../../components/ui/Button';
 import configService from '../../services/config.service';
+import productService from '../../services/product.service';
 import stockService from '../../services/stock.service';
 import warehouseService from '../../services/warehouse.service';
+import NewProductModal from '../products/NewProductModal';
+import EditProductModal from '../products/EditProductModal';
 import WarehouseModal from './WarehouseModal';
+import { formatMoney } from '../../utils/quotation';
+
+const TIERS = ['BRONZE', 'SILVER', 'GOLD'];
+
+function EmptyRow({ colSpan, children }) {
+  return (
+    <tr>
+      <td colSpan={colSpan} style={{ textAlign: 'center', padding: 24 }} className="df-text-muted">
+        {children}
+      </td>
+    </tr>
+  );
+}
 
 export default function AdminConfig() {
-  const [activeTab, setActiveTab] = useState('addStock'); // 'addStock' | 'warehouses' | 'products' | 'governance'
+  const navigate = useNavigate();
+  // The discount editor sends people back to the tab they came from.
+  const returnTab = useLocation().state?.tab;
+  const [activeTab, setActiveTab] = useState(returnTab ?? 'addStock'); // 'addStock' | 'warehouses' | 'products' | 'governance'
   const [config, setConfig] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -43,6 +64,11 @@ export default function AdminConfig() {
   const [warehouseModalOpen, setWarehouseModalOpen] = useState(false);
   const [editingWarehouse, setEditingWarehouse] = useState(null);
   const [deletingWarehouseId, setDeletingWarehouseId] = useState(null);
+
+  // Product create/edit/delete
+  const [productModalOpen, setProductModalOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [deletingProductId, setDeletingProductId] = useState(null);
 
   const loadConfig = useCallback(async () => {
     setLoading(true);
@@ -105,6 +131,30 @@ export default function AdminConfig() {
       setDeletingWarehouseId(null);
     }
   };
+
+  const handleDeleteProduct = async (product) => {
+    if (!window.confirm(`Delete "${product.name}"? This can't be undone.`)) return;
+    setDeletingProductId(product.id);
+    setError(null);
+    setNotice(null);
+    try {
+      await productService.remove(product.id);
+      setNotice(`Product "${product.name}" deleted.`);
+      loadConfig();
+    } catch (err) {
+      setError(err.response?.data?.error || 'Could not delete that product.');
+    } finally {
+      setDeletingProductId(null);
+    }
+  };
+
+  const openNewWarehouse = () => {
+    setEditingWarehouse(null);
+    setWarehouseModalOpen(true);
+  };
+
+  const hasWarehouse = config?.warehouses?.length > 0;
+  const hasPhysicalProduct = config?.products?.some((p) => p.isPhysical);
 
   const tabs = [
     { id: 'addStock', label: 'Replenish Stock', icon: PackagePlus },
@@ -195,6 +245,26 @@ export default function AdminConfig() {
                     </div>
                   </div>
 
+                  {!hasWarehouse || !hasPhysicalProduct ? (
+                    <EmptyState
+                      icon={<PackagePlus size={24} />}
+                      title="Not ready to add stock yet"
+                      description={
+                        !hasWarehouse
+                          ? 'Create a warehouse first. You also need at least one physical product to put in it.'
+                          : 'Add a physical product first. Services need no stock.'
+                      }
+                      action={
+                        <button
+                          type="button"
+                          className="df-btn df-btn-primary df-btn-sm df-mt-16"
+                          onClick={!hasWarehouse ? openNewWarehouse : () => setProductModalOpen(true)}
+                        >
+                          <Plus size={15} /> {!hasWarehouse ? 'New Warehouse' : 'New Product'}
+                        </button>
+                      }
+                    />
+                  ) : (
                   <form onSubmit={handleStockSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     <div>
                       <label className="df-input-label" style={{ marginBottom: 6, display: 'block', fontWeight: 600 }}>
@@ -226,7 +296,7 @@ export default function AdminConfig() {
                       >
                         {config?.products?.filter((p) => p.isPhysical).map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.name} ({p.category}) — Base Price: ${Number(p.basePrice).toLocaleString()}
+                            {p.name} ({p.category}) — Base Price: {formatMoney(p.basePrice)}
                           </option>
                         ))}
                       </select>
@@ -258,6 +328,7 @@ export default function AdminConfig() {
                       </Button>
                     </div>
                   </form>
+                  )}
                 </Card>
               </div>
             )}
@@ -269,11 +340,21 @@ export default function AdminConfig() {
                   <button
                     type="button"
                     className="df-btn df-btn-primary df-btn-sm"
-                    onClick={() => { setEditingWarehouse(null); setWarehouseModalOpen(true); }}
+                    onClick={openNewWarehouse}
                   >
                     <Plus size={15} /> New Warehouse
                   </button>
                 </div>
+
+                {!hasWarehouse && (
+                  <Card>
+                    <EmptyState
+                      icon={<Warehouse size={24} />}
+                      title="No warehouses yet"
+                      description="Add a warehouse to start keeping stock of your physical products."
+                    />
+                  </Card>
+                )}
 
                 {config?.warehouses?.map((w) => (
                   <Card key={w.id} style={{ padding: 0 }}>
@@ -336,7 +417,7 @@ export default function AdminConfig() {
                                 <tr key={sl.id}>
                                   <td style={{ fontWeight: 600 }}>{sl.product?.name}</td>
                                   <td className="df-text-muted">{sl.product?.category}</td>
-                                  <td>${Number(sl.product?.basePrice || 0).toLocaleString()}</td>
+                                  <td>{formatMoney(sl.product?.basePrice)}</td>
                                   <td>
                                     <strong style={{ color: isLow ? 'var(--color-danger-600)' : 'var(--text-primary)' }}>
                                       {sl.quantityAvailable}
@@ -368,6 +449,9 @@ export default function AdminConfig() {
                     <div className="df-card-title">Catalog &amp; Price List</div>
                     <div className="df-card-subtitle">Active company products and baseline catalog pricing.</div>
                   </div>
+                  <button type="button" className="df-btn df-btn-primary df-btn-sm" onClick={() => setProductModalOpen(true)}>
+                    <Plus size={15} /> New Product
+                  </button>
                 </div>
 
                 <div className="df-table-wrap">
@@ -379,9 +463,13 @@ export default function AdminConfig() {
                         <th>Type</th>
                         <th>Base Price</th>
                         <th>Variants</th>
+                        <th style={{ textAlign: 'right' }}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
+                      {config?.products?.length === 0 && (
+                        <EmptyRow colSpan={6}>No products yet. Use New Product to add your first one.</EmptyRow>
+                      )}
                       {config?.products?.map((p) => (
                         <tr key={p.id}>
                           <td style={{ fontWeight: 600 }}>{p.name}</td>
@@ -390,7 +478,7 @@ export default function AdminConfig() {
                           </td>
                           <td className="df-text-muted">{p.isPhysical ? 'Physical' : 'Service'}</td>
                           <td style={{ fontWeight: 700 }}>
-                            ${Number(p.basePrice).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                            {formatMoney(p.basePrice)}
                           </td>
                           <td className="df-text-muted">
                             {p.variants?.length > 0 ? (
@@ -398,6 +486,29 @@ export default function AdminConfig() {
                             ) : (
                               'Standard'
                             )}
+                          </td>
+                          <td>
+                            <div className="df-row-actions">
+                              <button
+                                type="button"
+                                className="df-icon-btn"
+                                aria-label={`Edit ${p.name}`}
+                                title="Edit"
+                                onClick={() => setEditingProduct(p)}
+                              >
+                                <Pencil size={15} />
+                              </button>
+                              <button
+                                type="button"
+                                className="df-icon-btn df-icon-btn-danger"
+                                aria-label={`Delete ${p.name}`}
+                                title="Delete"
+                                disabled={deletingProductId === p.id}
+                                onClick={() => handleDeleteProduct(p)}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))}
@@ -410,6 +521,16 @@ export default function AdminConfig() {
             {/* TAB 4: DISCOUNT GOVERNANCE RULES */}
             {activeTab === 'governance' && (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+                <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end' }}>
+                  <button
+                    type="button"
+                    className="df-btn df-btn-primary df-btn-sm"
+                    onClick={() => navigate('/products/config', { state: { from: '/admin' } })}
+                  >
+                    <Pencil size={14} /> Edit Discount Rules
+                  </button>
+                </div>
+
                 {/* Category Limits */}
                 <Card style={{ padding: 0 }}>
                   <div className="df-card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)' }}>
@@ -424,6 +545,9 @@ export default function AdminConfig() {
                         <tr><th>Category</th><th>Max Discount</th></tr>
                       </thead>
                       <tbody>
+                        {config?.categoryLimits?.length === 0 && (
+                          <EmptyRow colSpan={2}>No category limits set.</EmptyRow>
+                        )}
                         {config?.categoryLimits?.map((cl) => (
                           <tr key={cl.id}>
                             <td style={{ fontWeight: 600 }}>{cl.category}</td>
@@ -451,14 +575,21 @@ export default function AdminConfig() {
                         <tr><th>Tier</th><th>Max Discount</th></tr>
                       </thead>
                       <tbody>
-                        {config?.tiers?.map((t) => (
-                          <tr key={t.id}>
-                            <td style={{ fontWeight: 600 }}>{t.tier}</td>
-                            <td>
-                              <Badge variant="success">{Number(t.maxDiscountPercent)}%</Badge>
-                            </td>
-                          </tr>
-                        ))}
+                        {TIERS.map((tier) => {
+                          const limit = config?.tiers?.find((t) => t.tier === tier);
+                          return (
+                            <tr key={tier}>
+                              <td style={{ fontWeight: 600 }}>{tier}</td>
+                              <td>
+                                {limit ? (
+                                  <Badge variant="success">{Number(limit.maxDiscountPercent)}%</Badge>
+                                ) : (
+                                  <span className="df-text-muted">No limit</span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
@@ -483,6 +614,9 @@ export default function AdminConfig() {
                         </tr>
                       </thead>
                       <tbody>
+                        {config?.approvalChainRules?.length === 0 && (
+                          <EmptyRow colSpan={2}>No rules set. Every quotation over its discount limit goes to a Manager.</EmptyRow>
+                        )}
                         {config?.approvalChainRules?.map((rule) => (
                           <tr key={rule.id}>
                             <td style={{ fontWeight: 700 }}>
@@ -506,6 +640,28 @@ export default function AdminConfig() {
           </>
         )}
       </div>
+
+      <NewProductModal
+        open={productModalOpen}
+        onClose={() => setProductModalOpen(false)}
+        onCreated={(product) => {
+          setProductModalOpen(false);
+          setNotice(`Product "${product.name}" added.`);
+          loadConfig();
+        }}
+        existingProducts={config?.products ?? []}
+      />
+
+      <EditProductModal
+        open={!!editingProduct}
+        product={editingProduct}
+        onClose={() => setEditingProduct(null)}
+        onUpdated={(product) => {
+          setEditingProduct(null);
+          setNotice(`Product "${product.name}" updated.`);
+          loadConfig();
+        }}
+      />
 
       <WarehouseModal
         open={warehouseModalOpen}

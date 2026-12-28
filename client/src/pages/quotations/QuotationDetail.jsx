@@ -10,7 +10,7 @@ import EditLineModal from './EditLineModal';
 import quotationService from '../../services/quotation.service';
 import configService from '../../services/config.service';
 import useQuotationSocket from '../../hooks/useQuotationSocket';
-import { describeBilling, formatDate, isExpired, statusLabel, statusVariant } from '../../utils/quotation';
+import { describeBilling, formatDate, formatMoney, isExpired, statusLabel, statusVariant } from '../../utils/quotation';
 
 export default function QuotationDetail() {
   const { id } = useParams();
@@ -194,7 +194,7 @@ export default function QuotationDetail() {
                             )}
                           </td>
                           <td>{line.quantity}</td>
-                          <td>${Number(line.unitPrice).toLocaleString()}</td>
+                          <td>{formatMoney(line.unitPrice)}</td>
                           <td>{Number(line.discountPercent)}%</td>
                           <td className="df-text-muted">{line.limit}%</td>
                           <td>
@@ -234,7 +234,7 @@ export default function QuotationDetail() {
                       <div className="df-card-title">Upsell &amp; Cross-Sell Suggestions</div>
                       <div className="df-card-subtitle">Margin-qualified add-ons based on what's already in the cart</div>
                     </div>
-                    <Sparkles size={18} style={{ color: 'var(--accent-violet-500)' }} />
+                    <Sparkles size={18} style={{ color: 'var(--status-violet-text)' }} />
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                     {upsell.map((s) => (
@@ -244,7 +244,7 @@ export default function QuotationDetail() {
                           {s.isPromoted && <Badge variant="violet">Promo</Badge>}
                         </div>
                         <div className="df-text-sm" style={{ color: 'var(--color-success-600)', fontWeight: 600, margin: '6px 0 10px' }}>
-                          Margin +${s.marginAmount.toLocaleString()}
+                          Margin +{formatMoney(s.marginAmount)}
                         </div>
                         {isDraft && (
                           <button type="button" className="df-btn df-btn-outline df-btn-sm" style={{ width: '100%' }} onClick={() => handleAddUpsell(s.productId)}>
@@ -293,7 +293,7 @@ export default function QuotationDetail() {
                   <div className="df-flex-between" style={{ paddingTop: 10, borderTop: '1px solid var(--border-subtle)' }}>
                     <span className="df-text-muted">Total</span>
                     <span style={{ fontWeight: 800, fontSize: 16 }}>
-                      ${quotation.lines.reduce((s, l) => s + l.lineTotal, 0).toLocaleString()}
+                      {formatMoney(quotation.lines.reduce((s, l) => s + l.lineTotal, 0))}
                     </span>
                   </div>
                   {quotation.lines.some((l) => l.lineType === 'RECURRING') && (

@@ -68,7 +68,7 @@ export default function CustomerPortalShell() {
   const returnTo = useLocation().state?.quotationId ?? null;
   const [activeView, setActiveView] = useState(returnTo ? 'quotations' : 'overview');
   const [selectedQuotationId, setSelectedQuotationId] = useState(returnTo);
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isMobile = useMediaQuery('(max-width: 960px)');
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
 
   // Collapse sidebar on mobile by default
